@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "chat-ai": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "chat-ai",
+      "options": {
+        "baseURL": "https://chat-ai.academiccloud.de/v1",
+        "apiKey": "{env:CHAT_AI_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash-1017": { "name": "chat-ai DeepSeek V4.1 Flash 1017" },
+        "glm-5.3": { "name": "chat-ai GLM 5.3" }
+      }
+    }
+  },
+  "permissions": [
+  { "action": "shell", "resource": "*", "effect": "ask" },
+  { "action": "shell", "resource": "cmake --build *", "effect": "allow" },
+  { "action": "shell", "resource": "./build/a6_test", "effect": "allow" },
+  { "action": "shell", "resource": "git status *", "effect": "allow" },
+  { "action": "shell", "resource": "git diff *", "effect": "allow" },
+  { "action": "shell", "resource": "git push *", "effect": "deny" }
+]
+}
